@@ -7,6 +7,7 @@ import {
   clearRememberedChangeScope,
   commitScopeFromPage,
   filterHistoryCommits,
+  listsRecentCommits,
   readRememberedChangeScope,
   rememberChangeScope,
   provesPickedCommitGone
@@ -128,5 +129,17 @@ describe('remembered scope ownership', () => {
     clearRememberedChangeScope()
     expect(readRememberedChangeScope('repo-a', 'local')).toEqual({ kind: 'all' })
     expect(readRememberedChangeScope('repo-b', 'local')).toEqual({ kind: 'all' })
+  })
+})
+
+describe('listsRecentCommits', () => {
+  it('matches the host cut, so the label is settled before any page loads', () => {
+    expect(listsRecentCommits('origin/main', 'feature/x')).toBe(false)
+    expect(listsRecentCommits('refs/remotes/origin/main', 'feature')).toBe(false)
+    expect(listsRecentCommits('origin/main', 'main')).toBe(true)
+    expect(listsRecentCommits('refs/remotes/origin/feature/x', 'feature/x')).toBe(true)
+    expect(listsRecentCommits('main', 'main')).toBe(true)
+    expect(listsRecentCommits(null, 'feature')).toBe(true)
+    expect(listsRecentCommits('origin/main', '')).toBe(true)
   })
 })

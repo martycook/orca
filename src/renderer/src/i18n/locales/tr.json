@@ -17325,6 +17325,7 @@
             "scopeNoBranchCommitsYet": "Bu dalda henüz commit yok",
             "scopeNoCommitsYet": "Henüz commit yok",
             "scopeOlderHistory": "Git Graph içinde daha eski geçmiş",
+            "scopeCommitFiles": "Dosyalar",
             "gitGraphButton": "Grafik",
             "compareLoadingAgainst": "{{base}} ile karşılaştırılıyor",
             "operationResolve": "Çöz",

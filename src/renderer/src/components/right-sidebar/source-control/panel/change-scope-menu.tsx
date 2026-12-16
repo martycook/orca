@@ -8,7 +8,7 @@ import {
   DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu'
 import { useIntlLocale, useTranslate } from '@/i18n/use-translate'
-import { formatUiNarrowDurationFromSeconds } from '@/i18n/relative-time-format'
+import { formatUiNarrowDuration } from '@/i18n/relative-time-format'
 import { isImeOwnedKeyboardEvent } from '@/lib/text-input/ime/ime-composition-keyboard-event'
 import type { GitHistoryItem } from '../../../../../../shared/git/history/git-history-types'
 import type { GitHistoryPanelState } from '../sync/use-git-history'
@@ -23,12 +23,28 @@ import {
 const MENU_ITEM_SELECTOR = '[role="menuitemradio"], [role="menuitem"]'
 const MENU_NOTE_CLASS = 'px-2.5 py-1 text-xs text-muted-foreground'
 
+const MINUTE_S = 60
+const HOUR_S = 60 * MINUTE_S
+const DAY_S = 24 * HOUR_S
+const YEAR_S = 365 * DAY_S
+
+/** The checks list's age steps ("10m ago") without "ago", rolled up to years so nothing reads "400d". */
 function commitAge(item: GitHistoryItem, intlLocale: string): string {
   if (item.timestamp == null || !Number.isFinite(item.timestamp)) {
     return ''
   }
-  const seconds = Math.max(0, Math.round((Date.now() - item.timestamp) / 1000))
-  return formatUiNarrowDurationFromSeconds(seconds, intlLocale)
+  const seconds = Math.max(0, Math.floor((Date.now() - item.timestamp) / 1000))
+  const [value, unit] =
+    seconds < MINUTE_S
+      ? [seconds, 'second' as const]
+      : seconds < HOUR_S
+        ? [seconds / MINUTE_S, 'minute' as const]
+        : seconds < DAY_S
+          ? [seconds / HOUR_S, 'hour' as const]
+          : seconds < YEAR_S
+            ? [seconds / DAY_S, 'day' as const]
+            : [seconds / YEAR_S, 'year' as const]
+  return formatUiNarrowDuration(Math.floor(value), unit, intlLocale)
 }
 
 function CommitRow({

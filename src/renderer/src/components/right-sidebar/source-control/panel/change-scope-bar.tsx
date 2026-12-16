@@ -6,7 +6,7 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { openGitGraph } from '@/lib/source-control/graph/git-graph-tab'
 import { cn } from '@/lib/class-names'
 import { SourceControlChangeScopeMenuContent } from './change-scope-menu'
-import { shortCommitId, type SourceControlChangeScope } from './change-scope'
+import { listsRecentCommits, shortCommitId, type SourceControlChangeScope } from './change-scope'
 import type { SourceControlPanelReadyProps } from './panel-props'
 import {
   SourceControlFilterRow,
@@ -60,10 +60,7 @@ export function SourceControlChangeScopeBar({
   } = model
 
   const picked = changeScope.kind === 'commit' ? changeScope.commit : null
-  // No base, or a page without a branch range (detached HEAD), lists recent commits from HEAD.
-  const loadedResult = gitHistoryState.result
-  const recentCommits = loadedResult ? !loadedResult.branch : !compareBaseRef || !branchName
-  const scopeLabel = scopeTriggerLabel(t, changeScope, recentCommits)
+  const scopeLabel = scopeTriggerLabel(t, changeScope, listsRecentCommits(compareBaseRef, branchName))
   const trigger = (
     <DropdownMenuTrigger asChild>
       {/* Quiet text, not a padded Button: the label starts on the section labels' x. */}

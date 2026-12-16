@@ -293,12 +293,7 @@ export function SourceControlPanelContent({
 
       {changeScope.kind === 'commit' ? (
         <SourceControlBranchSection
-          // Picking a commit narrows COMMITTED; with no branch compare it is the commit alone.
-          label={
-            branchSummary?.status === 'ready'
-              ? t('auto.components.right.sidebar.SourceControl.d7ae61269b', 'Committed')
-              : t('auto.components.right.sidebar.SourceControl.scopeCommitSection', 'Commit')
-          }
+          label={t('auto.components.right.sidebar.SourceControl.scopeCommitFiles', 'Files')}
           sectionKey="commit"
           headerButtonRef={commitFilesHeaderRef}
           // The whole-commit diff, as View all opens it for the other sections.

@@ -17359,6 +17359,7 @@
             "scopeNoBranchCommitsYet": "No commits on this branch yet",
             "scopeNoCommitsYet": "No commits yet",
             "scopeOlderHistory": "Older history in Git Graph",
+            "scopeCommitFiles": "Files",
             "gitGraphButton": "Graph",
             "compareLoadingAgainst": "Comparing against {{base}}",
             "operationAbortConfirm": "Select again to abort",
@@ -17374,8 +17375,7 @@
             "compareBaseTooltip": "Compare base",
             "compareBaseLabel": "vs {{ref}}",
             "scopeAllCommits": "All commits",
-            "scopeShowingLatestCommits": "Showing latest {{count}} commits",
-            "scopeCommitSection": "Commit"
+            "scopeShowingLatestCommits": "Showing latest {{count}} commits"
           },
           "SourceControlAgentActionDialog": {
             "8e856842d1": "Could not start the selected agent.",

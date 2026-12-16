@@ -17865,6 +17865,7 @@
             "scopeNoBranchCommitsYet": "В этой ветке пока нет коммитов",
             "scopeNoCommitsYet": "Пока нет коммитов",
             "scopeOlderHistory": "Более ранняя история в Git Graph",
+            "scopeCommitFiles": "Файлы",
             "gitGraphButton": "Граф",
             "compareLoadingAgainst": "Сравнение с {{base}}",
             "operationResolve": "Разрешить",

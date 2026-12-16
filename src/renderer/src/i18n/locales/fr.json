@@ -17144,6 +17144,7 @@
             "scopeNoBranchCommitsYet": "Aucun commit sur cette branche pour le moment",
             "scopeNoCommitsYet": "Aucun commit pour le moment",
             "scopeOlderHistory": "Historique plus ancien dans Git Graph",
+            "scopeCommitFiles": "Fichiers",
             "gitGraphButton": "Graphe",
             "compareLoadingAgainst": "Comparaison avec {{base}}",
             "operationResolve": "Résoudre",

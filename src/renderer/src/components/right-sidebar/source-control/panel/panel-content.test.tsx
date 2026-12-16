@@ -111,7 +111,7 @@ function renderContent(
 }
 
 describe('SourceControlPanelContent commit scope', () => {
-  it('narrows Committed to the picked commit and keeps the commit surface', () => {
+  it('shows the picked commit Files in place of Committed and keeps the commit surface', () => {
     renderContent(COMMIT_SCOPE, { commitId: 'c1', status: 'loading' })
     expect(screen.getByTestId('section-commit')).toBeTruthy()
     expect(screen.queryByTestId('section-branch')).toBeNull()
@@ -127,7 +127,7 @@ describe('SourceControlPanelContent commit scope', () => {
     expect(screen.queryByTestId('section-commit')).toBeNull()
   })
 
-  it('moves focus from Retry to the Committed header once a retry succeeds', () => {
+  it('moves focus from Retry to the Files header once a retry succeeds', () => {
     const retry = vi.fn<(onReady: () => void) => void>()
     renderContent(COMMIT_SCOPE, { commitId: 'c1', status: 'error', error: 'boom' }, retry)
     const button = screen.getByRole('button', { name: 'Retry' })
@@ -135,7 +135,7 @@ describe('SourceControlPanelContent commit scope', () => {
     fireEvent.click(button)
     expect(retry).toHaveBeenCalledTimes(1)
     act(() => retry.mock.calls[0][0]())
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Committed' }))
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Files' }))
   })
 
   it('leaves focus alone when the user moved on before the retry succeeded', () => {

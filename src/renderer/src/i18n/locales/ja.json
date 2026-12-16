@@ -16254,6 +16254,7 @@
             "scopeNoBranchCommitsYet": "このブランチにはまだコミットがありません",
             "scopeNoCommitsYet": "まだコミットがありません",
             "scopeOlderHistory": "Git Graph で以前の履歴を表示",
+            "scopeCommitFiles": "ファイル",
             "gitGraphButton": "グラフ",
             "compareLoadingAgainst": "{{base}} と比較中",
             "operationResolve": "解決",

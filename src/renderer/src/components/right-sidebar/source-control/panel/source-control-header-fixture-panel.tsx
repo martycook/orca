@@ -272,7 +272,7 @@ export function Panel(scenario: Scenario) {
                     ? null
                     : FIXTURE_COMMITTED_FILES
               }
-              committedLabel={summary ? 'Committed' : 'Commit'}
+              committedLabel={changeScope.kind === 'commit' ? 'Files' : 'Committed'}
               viewMode={viewMode}
             />
           ) : (

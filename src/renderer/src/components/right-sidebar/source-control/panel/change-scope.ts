@@ -132,6 +132,16 @@ export function filterHistoryCommits(
   )
 }
 
+/** Mirrors the host's branch cut, known before any page loads so the label never changes on open. */
+export function listsRecentCommits(compareBaseRef: string | null, branchName: string): boolean {
+  const base = compareBaseRef?.trim().replace(/^refs\/(heads|remotes)\//, '')
+  if (!base || !branchName) {
+    return true
+  }
+  // On the base itself (main vs origin/main) the host keeps HEAD's whole history.
+  return base === branchName || base.slice(base.indexOf('/') + 1) === branchName
+}
+
 export function shortCommitId(item: GitHistoryItem): string {
   return item.displayId ?? item.id.slice(0, 7)
 }

@@ -13558,6 +13558,7 @@
             "scopeNoBranchCommitsYet": "Ainda não há commits nesta branch",
             "scopeNoCommitsYet": "Ainda não há commits",
             "scopeOlderHistory": "Histórico anterior no Git Graph",
+            "scopeCommitFiles": "Arquivos",
             "gitGraphButton": "Grafo",
             "compareLoadingAgainst": "Comparando com {{base}}",
             "operationResolve": "Resolver",

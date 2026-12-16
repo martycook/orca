@@ -16269,6 +16269,7 @@
             "scopeNoBranchCommitsYet": "이 브랜치에는 아직 커밋이 없습니다",
             "scopeNoCommitsYet": "아직 커밋이 없습니다",
             "scopeOlderHistory": "Git Graph에서 이전 기록 보기",
+            "scopeCommitFiles": "파일",
             "gitGraphButton": "그래프",
             "compareLoadingAgainst": "{{base}}와(과) 비교 중",
             "operationResolve": "해결",

@@ -17332,6 +17332,7 @@
             "scopeNoBranchCommitsYet": "此分支上還沒有提交",
             "scopeNoCommitsYet": "還沒有提交",
             "scopeOlderHistory": "在 Git Graph 中查看更早的歷史",
+            "scopeCommitFiles": "檔案",
             "gitGraphButton": "圖譜",
             "compareLoadingAgainst": "正在與 {{base}} 比較",
             "operationResolve": "解決",
